@@ -53,7 +53,7 @@ SELECT *
 FROM public.branches
 Order BY id;
 
--- --------------------------------
+-- *********--------------------------------*****************
 
 
 
@@ -148,6 +148,54 @@ FROM public.branches;
 
 
 
+-- *********--------------------------------*****************
 
+
+SELECT CURRENT_DATABASE();
+
+CREATE TABLE public.authors(
+	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	name VARCHAR(200) NOT NULL) ;
+
+CREATE TABLE public.publishers(
+	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	name VARCHAR(100) NOT NULL) ;
+
+CREATE TABLE public.categories(
+	id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	name VARCHAR(100) NOT NULL UNIQUE );
+
+-- VALIDATE -----------------
+
+SELECT 
+	table_schema,
+	table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+	AND table_type = 'BASE TABLE'
+ORDER BY table_name;
+
+ALTER TABLE public.publishers
+ALTER COLUMN name TYPE VARCHAR(200);
+
+
+SELECT 
+	table_name,
+	column_name,
+	data_type,
+	character_maximum_length,
+	is_identity,
+	identity_generation
+FROM information_schema.columns
+WHERE table_schema = 'public'
+	AND  table_name IN(
+	'authors',
+	'publishers',
+	'categories'
+)
+ORDER BY table_name, ordinal_position;
+
+
+CHECK
 
 
