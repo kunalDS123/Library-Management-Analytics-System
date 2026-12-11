@@ -150,11 +150,105 @@ ORDER BY id;
 -- MASTER AND CATALOGUE DATA SUMMARY
 -- ============================================
 
+
 SELECT
-    (SELECT COUNT(*) FROM public.branches) AS total_branches,
-    (SELECT COUNT(*) FROM public.authors) AS total_authors,
-    (SELECT COUNT(*) FROM public.publishers) AS total_publishers,
-    (SELECT COUNT(*) FROM public.categories) AS total_categories,
-    (SELECT COUNT(*) FROM public.editions) AS total_editions;
+    (SELECT COUNT(*) FROM public.editions)
+        AS total_editions,
+    (SELECT COUNT(*) FROM public.authors)
+        AS total_authors,
+    (SELECT COUNT(*) FROM public.categories)
+        AS total_categories;
+
+
+
+
+SELECT * FROM public.edition_authors
+
+INSERT INTO public.edition_authors (
+    edition_id,
+    author_id
+)
+VALUES
+    (1, 1),
+    (2, 2),
+    (3, 3),
+    (4, 4),
+    (5, 5);
+
+SELECT * FROM public.edition_categories
+
+
+INSERT INTO public.edition_categories (
+    edition_id,
+    category_id
+)
+VALUES
+    (1, 1),
+    (1, 2),
+    (2, 1),
+    (2, 2),
+    (3, 3),
+    (4, 4),
+    (4, 6),
+    (5, 4),
+    (5, 5),
+    (5, 6);
+
+
+SELECT id, code, name, is_active
+FROM public.branches
+ORDER BY id;
+
+SELECT * FROM public.physical_copies
+
+
+INSERT INTO public.physical_copies (
+    edition_id,
+    branch_id,
+    accession_number,
+    barcode,
+    shelf_location,
+    acquisition_cost,
+    status
+)
+VALUES
+    -- Central Library
+    (1, 1, 'ACC001', 'BC001', 'A-01', 499.00, 'Available'),
+    (1, 1, 'ACC002', 'BC002', 'A-01', 499.00, 'Available'),
+    (1, 1, 'ACC003', 'BC003', 'A-01', 499.00, 'Available'),
+    (2, 1, 'ACC004', 'BC004', 'A-02', 450.00, 'Available'),
+    (2, 1, 'ACC005', 'BC005', 'A-02', 450.00, 'Available'),
+    (3, 1, 'ACC006', 'BC006', 'B-01', 399.00, 'Available'),
+    (3, 1, 'ACC007', 'BC007', 'B-01', 399.00, 'Available'),
+    (4, 1, 'ACC008', 'BC008', 'C-01', 650.00, 'Available'),
+    (5, 1, 'ACC009', 'BC009', 'C-02', 850.00, 'Available'),
+    (5, 1, 'ACC010', 'BC010', 'C-02', 850.00, 'Available'),
+
+    -- West Zone Library
+    (1, 2, 'ACC011', 'BC011', 'A-01', 499.00, 'Available'),
+    (2, 2, 'ACC012', 'BC012', 'A-02', 450.00, 'Available'),
+    (3, 2, 'ACC013', 'BC013', 'B-01', 399.00, 'Available'),
+    (4, 2, 'ACC014', 'BC014', 'C-01', 650.00, 'Available'),
+    (5, 2, 'ACC015', 'BC015', 'C-02', 850.00, 'Available');
+
+
+
+
+-- Display all physical copies
+SELECT *
+FROM public.physical_copies
+ORDER BY id;
+
+-- Count total physical copies
+SELECT COUNT(*) AS total_physical_copies
+FROM public.physical_copies;
+
+-- Count physical copies by branch
+SELECT
+    branch_id,
+    COUNT(*) AS total_copies
+FROM public.physical_copies
+GROUP BY branch_id
+ORDER BY branch_id;
 
 
