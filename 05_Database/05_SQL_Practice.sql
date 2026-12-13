@@ -87,4 +87,17 @@ INNER JOIN public.authors AS a
 ORDER BY e.id;
 
 
+SELECT 
+	COALESCE(e.title , 'Total') AS book_title,
+	COUNT(pc.id) AS total_copies,
+	SUM(pc.acquisition_cost) AS total_cost
+FROM public.physical_copies AS pc
+
+INNER JOIN public.editions AS e
+	ON pc.edition_id = e.id
+GROUP BY ROLLUP(e.title)
+ORDER BY e.title NULLS LAST;
+
+	
+
 
